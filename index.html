@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>さわれるスノードーム</title>
+<meta name="claude:search" content="Claude Opus 5.6でできるようになったことを、クリックで進む7つの場面で見せるページ。スノードームを組み立てながら、パズルをはめ、モーターの基板を組み、橋をこすって削り、太陽を回して時間を進め、ドームを振って雪を舞わせる。最後は3Dモデルを自由にさわれる。インタラクティブな絵本、動く紹介。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
+<style>
+:root{color-scheme:light dark;--red:light-dark(#b8321f,#7e2318);--deep:light-dark(#8f2415,#5b170f);--brass:#e6b655;--brass2:#b98427;--cream:#fff4df;--soft:#ffe0c9;--ink:#3a1a08}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--red);color:var(--cream);font:500 16px/1.6 "Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;display:grid;grid-template-rows:minmax(max(330px,46vh),1fr) auto;overflow-x:clip}
+h1,h2,p{margin:0}h2{font-weight:900;font-size:25px;line-height:1.25}
+button,input{font:inherit;color:inherit}[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--brass);outline-offset:3px;border-radius:8px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body class="story">
+<style>
+#stage{position:relative;overflow:hidden;background:#c4d7e3;color:#16243a}#stage[data-tone=dark]{color:#fff}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}#cv:active{cursor:grabbing}#cv:focus-visible{outline-offset:-5px}
+.over{position:absolute;pointer-events:none}.over>*{pointer-events:auto}
+.tl{left:max(18px,2.4vw);top:14px;pointer-events:none}h1{font-size:clamp(23px,3.3vw,38px);font-weight:900;line-height:1.15}#total{font-size:14px;font-weight:700;margin-top:3px}
+.tr{right:max(14px,2.4vw);top:14px}
+.seg{display:flex;border:0;margin:0;padding:4px;border-radius:14px;background:#16243a;color:#fff;gap:2px}.seg label{position:relative;display:grid;place-items:center;min-height:40px;padding:0 13px;border-radius:10px;font-weight:700;font-size:14px;cursor:pointer;white-space:nowrap}.seg input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}.seg label:has(:checked){background:var(--cream);color:var(--ink)}.seg label:has(:focus-visible){outline:3px solid var(--brass)}
+.bl{left:max(16px,2.4vw);bottom:20px;display:flex;gap:10px;align-items:end;flex-wrap:wrap}
+#part{background:#16243a;color:#fff;border-radius:12px;padding:9px 15px;line-height:1.35}#partn{font-weight:900;display:block}#partt{font-size:14px}
+#msg{position:absolute;inset:0;display:grid;place-items:center;font-weight:700;padding:24px;text-align:center;pointer-events:none}
+@media(max-width:560px){.tr{top:auto;bottom:18px;right:12px}.seg label{padding:0 9px;font-size:13px}.bl{bottom:76px;left:12px}}
+</style>
+<style>
+body.story #cv{outline:none}body.story{grid-template-rows:minmax(0,1fr)}body.story #base,body.story .over{display:none}body:not(.story) #story{display:none}
+#story{position:absolute;inset:0;pointer-events:none}#story button{pointer-events:auto}
+#wipe{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.sc{position:absolute;left:max(18px,5.6vw);top:13vh;width:min(43vw,760px);visibility:hidden}.sc.on{visibility:visible}
+.sc h2{font-size:clamp(29px,min(4.5vw,8.6vh),76px);line-height:1.22;font-weight:900;margin:0;white-space:nowrap}
+.ln{display:block;overflow-y:clip;padding-bottom:.06em}.ln>span{display:block}.sc.on .ln>span{animation:rise .6s cubic-bezier(.2,.8,.2,1) both}.sc.on .ln:nth-child(2)>span{animation-delay:.12s}
+@keyframes rise{from{transform:translateY(105%)}}@keyframes come{from{opacity:0;transform:translateY(14px)}}
+.sc.on .f{animation:come .55s .32s both}.sc.on .f2{animation-delay:.75s}.sc.on .f3{animation-delay:1.05s}
+.sc#s4,.sc#s5,.sc#s6{top:26vh}.tag{font-weight:900;font-size:clamp(15px,1.7vw,27px);color:#c22e1d;line-height:1.3;margin-bottom:.35em}
+.sc p{font-size:clamp(15px,min(1.85vw,3.2vh),30px);line-height:1.62;margin-top:.75em}
+.vs{display:grid;grid-template-columns:auto 1fr;gap:.1em 1.1em;align-items:center;margin-top:1.5em;font-size:clamp(15px,1.75vw,28px);font-weight:700}.vs .o{font-weight:500;opacity:.78}.vs .w{color:#bd2716;font-size:clamp(33px,min(4.3vw,8vh),70px);font-weight:900;line-height:1.15;white-space:nowrap}.vs .m{color:#bd2716}
+.sc .n{font-size:clamp(14px,1.55vw,25px);margin-top:.5em;font-weight:700}
+.src{position:absolute;left:max(18px,5.6vw);bottom:max(22px,3.4vh);font-size:clamp(13px,1.2vw,18px);visibility:hidden;margin:0}.src.on{visibility:visible;animation:come .5s .9s both}
+.sc .cr{font-size:clamp(13px,1.2vw,18px);margin-top:1.6em;opacity:.85}#clock{display:block;font-size:clamp(64px,min(10vw,19vh),170px);font-weight:900;line-height:1.05;margin-top:.12em;font-variant-numeric:tabular-nums}#clock small{font-size:.32em;margin-left:.2em}
+.wide{width:min(88vw,1200px);top:9vh}
+#hint{position:absolute;margin:0;transform:translate(-50%,-100%);background:#16243a;color:#fff;border-radius:20px;padding:9px 20px;font-weight:700;font-size:clamp(14px,1.35vw,18px);line-height:1.4;text-align:center;text-wrap:balance;width:max-content;max-width:min(92vw,620px);transition:opacity .3s}#hint:empty{opacity:0;transition:none}#hint.ping{animation:ping .5s}@keyframes ping{40%{transform:translate(-50%,-100%) scale(1.08)}}
+#prog{position:absolute;left:max(18px,5.6vw);top:22px;display:flex;gap:6px;list-style:none;margin:0;padding:0}#prog li{width:clamp(16px,2.6vw,38px);height:6px;border-radius:6px;background:currentColor;opacity:.22}#prog li.on{opacity:1}
+#opts{position:absolute;right:max(14px,2.6vw);top:12px;display:flex;gap:8px}#opts button{min-height:40px;padding:0 14px;border:0;border-radius:12px;background:#16243a;color:#fff;font-weight:700;font-size:14px;cursor:pointer}
+#snav{position:absolute;right:max(14px,2.6vw);bottom:max(16px,2.6vh);display:flex;gap:10px}
+#snav button{min-height:54px;border:0;border-radius:14px;font-weight:900;cursor:pointer;font-size:18px}.nx{padding:0 34px;background:linear-gradient(90deg,rgba(194,56,31,.42) var(--g,0%),transparent var(--g,0%)),linear-gradient(#f0c872,#d9a441);color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink),inset 0 0 0 4px #f6dc9d}.nx:hover{filter:brightness(1.07)}.bk{padding:0 18px;background:#16243a;color:#fff}
+#ghost{position:absolute;left:0;top:0;opacity:0;transition:opacity .25s}
+#ghost b{position:absolute;left:32px;top:34px;background:#c2381f;color:#fff;font-size:13px;line-height:1;padding:6px 10px;border-radius:4px 12px 12px 12px}
+#guide,#orbit{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .3s}#guide path{fill:none;stroke-linecap:round;stroke-linejoin:round}#guide .u{stroke:#16243a;stroke-width:9}#guide .o{stroke:#fff;stroke-width:4;stroke-dasharray:1 11}#guide .hd{fill:#fff;stroke:#16243a;stroke-width:3}
+#guide .rg{fill:rgba(255,255,255,.25);stroke:#16243a;stroke-width:3;stroke-dasharray:7 6;transform-box:fill-box;transform-origin:center;animation:pulse 1.4s infinite}#guide .tc{fill:rgba(255,255,255,.92);stroke:#c2381f;stroke-width:5}@keyframes pulse{50%{transform:scale(1.2)}}
+#orbit .tr{fill:none;stroke:currentColor;stroke-width:3;stroke-dasharray:2 10;stroke-linecap:round;opacity:.5}#orbit .pg{fill:none;stroke:#e6a92e;stroke-width:9;stroke-linecap:round}#orbit text{fill:currentColor;font-weight:900;font-size:17px;text-anchor:middle;dominant-baseline:central}#orbit .sn circle{fill:#ffc93d;stroke:#16243a;stroke-width:3}#orbit .ray{stroke:#ffc93d;stroke-width:5;stroke-linecap:round}#orbit .mn circle{fill:#f3efe0;stroke:#16243a;stroke-width:3}
+#steps{position:absolute;margin:0;padding:0;list-style:none;display:flex;gap:6px;transform:translateX(-50%)}#steps[hidden]{display:none}#steps li{padding:7px 14px;border-radius:999px;background:rgba(22,36,58,.13);font-weight:700;font-size:clamp(13px,1.2vw,16px);line-height:1.3;white-space:nowrap}#steps li.now{background:#16243a;color:#fff}#steps li.ok{background:#1f7a55;color:#fff}
+#hint small{display:block;font-weight:500;font-size:.88em;opacity:.9}
+@media(max-width:760px),(max-aspect-ratio:1/1){#texts .sc[id]{width:auto;right:18px;top:64px}.sc h2{font-size:clamp(28px,8.2vw,56px)}.sc p{font-size:clamp(15px,3.9vw,24px);margin-top:.5em}.vs{margin-top:.7em;font-size:clamp(15px,3.7vw,22px);gap:0 1em}.vs .w{font-size:clamp(30px,8.4vw,54px)}.sc .n{font-size:clamp(14px,3.5vw,20px);margin-top:.2em}#clock{font-size:clamp(58px,17vw,120px);margin-top:0}.src{bottom:20px;right:auto;font-size:13px;max-width:142px;line-height:1.35}#snav button{min-height:50px}#prog{top:28px}#prog li{width:14px}#steps{gap:4px}#steps li{padding:6px 10px}}
+</style>
+<main id="stage" data-tone="light">
+  <canvas id="cv" tabindex="0" role="img" aria-label="3Dモデル。ドラッグか矢印キーで回転、プラスとマイナスで拡大縮小、部品をタップすると名前が出ます。"></canvas>
+  <div class="over tl"><h1>さわれるスノードーム</h1><p id="total"></p></div>
+  <div class="over tr"><fieldset class="seg" aria-label="見せ方"><label><input type="radio" name="mode" value="0" checked>仕上げ</label><label><input type="radio" name="mode" value="1">ワイヤー</label><label><input type="radio" name="mode" value="2">設計図</label></fieldset></div>
+  <div class="over bl"><div id="part" role="status" hidden><span id="partn"></span><span id="partt"></span></div></div>
+  <section id="story" aria-label="7つの場面">
+    <div id="texts"></div>
+    <svg id="orbit" aria-hidden="true"><circle class="tr"/><path class="pg"/><g class="lb"><text>昼</text><text>夕</text><text>夜</text><text>朝</text></g><g class="mn"><circle r="17"/></g><g class="sn"><g class="ray"></g><circle r="20"/></g></svg>
+    <ol id="steps" hidden></ol>
+    <svg id="guide" aria-hidden="true"><path class="u"/><path class="o"/><path class="hd"/><circle class="rg" r="26"/><circle class="tc" r="15"/></svg>
+    <p id="hint"></p>
+    <ol id="prog" aria-hidden="true"></ol>
+    <div id="opts"><button type="button" id="snd" aria-pressed="true">音 オン</button><button type="button" id="free">自由にさわる</button></div>
+    <div id="snav"><button type="button" class="bk" id="back">もどる</button><button type="button" class="nx" id="next">次へ</button></div>
+    <div id="ghost" aria-hidden="true"><svg width="40" height="53" viewBox="0 0 30 40"><path d="M3 2 L3 29 L9.6 23.2 L14 34 L19.2 31.8 L14.8 21.4 L23.6 21 Z" fill="#fff" stroke="#16243a" stroke-width="2.4" stroke-linejoin="round"/></svg><b>Claude</b></div>
+  </section>
+  <canvas id="wipe" hidden></canvas>
+  <p id="msg">モデルを読み込んでいます</p>
+</main>
+<style>
+#base{background:var(--red);position:relative;padding:0 max(3vw,16px) 18px}
+#base::before{content:"";display:block;height:12px;margin:0 calc(-1*max(3vw,16px));background:linear-gradient(#f3d081,var(--brass) 35%,var(--brass2));border-block:2px solid var(--ink)}
+.in{max-width:1240px;margin:auto}
+.top{display:flex;gap:10px 20px;align-items:center;justify-content:space-between;padding:12px 0 14px;flex-wrap:wrap}.save{display:flex;gap:12px;align-items:center;font-size:14px}nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;flex:1 1 320px;max-width:600px}
+nav a{display:grid;place-items:center;min-height:46px;border-radius:10px;background:var(--deep);color:var(--cream);text-decoration:none;font-weight:900;font-size:clamp(13.5px,2vw,17px);white-space:nowrap}
+nav a[aria-current]{background:linear-gradient(#f0c872,#d9a441);color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink),inset 0 0 0 4px #f6dc9d}
+.ctl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:14px 44px}.ctl p{color:var(--soft);font-size:15px;margin-top:6px}
+.sl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 28px;align-content:start}
+.sl label{font-weight:700;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;line-height:1.4}.sl output{color:var(--soft);font-weight:500;font-size:15px}
+input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:44px;margin:0;background:none;cursor:pointer;--p:50%}
+input[type=range]::-webkit-slider-runnable-track{height:10px;border-radius:9px;background:linear-gradient(90deg,var(--brass) var(--p),var(--deep) var(--p))}input[type=range]::-moz-range-track{height:10px;border-radius:9px;background:linear-gradient(90deg,var(--brass) var(--p),var(--deep) var(--p))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-9px;border-radius:50%;background:var(--cream);border:3px solid var(--ink)}input[type=range]::-moz-range-thumb{width:23px;height:23px;border-radius:50%;background:var(--cream);border:3px solid var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.b{min-height:46px;padding:0 20px;border:0;border-radius:12px;background:var(--cream);color:var(--ink);font-weight:900;cursor:pointer}.b:hover{background:#fff}.b:disabled{opacity:.45;cursor:default}.b.q{background:var(--deep);color:var(--cream)}
+.num{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:clamp(12px,2vw,28px);align-items:start}.num div{line-height:1.2}.num b{font-size:clamp(26px,2.6vw,34px);white-space:nowrap;font-weight:900;font-variant-numeric:tabular-nums}.num small{font-size:14px;color:var(--soft);display:block}
+#sync[data-bad="1"]{color:#ffd27a;text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:3px}
+#wave{grid-column:1/-1;width:100%;height:70px;display:block;background:var(--deep);border-radius:12px}
+.kind{background:var(--deep);width:max-content;max-width:100%}
+.ck{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:700;cursor:pointer}.ck input{width:24px;height:24px;margin:0;accent-color:var(--brass)}
+@media(max-width:860px){.ctl{grid-template-columns:minmax(0,1fr);gap:14px}.ctl p{font-size:15px}.sl{gap:8px 22px}}
+@media(max-width:560px){nav{gap:6px;flex-basis:100%;max-width:none}.top{padding-bottom:10px}#wave{grid-column:auto;height:78px}#shake{padding:0 8px;width:100%;margin-top:10px;font-size:15px}.sl{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}h2{font-size:21px}}
+</style>
+<section id="base"><div class="in">
+  <div class="top"><nav aria-label="モデル"><a href="#globe">ドーム</a><a href="#motor">モーター</a><a href="#bridge">橋</a><a href="#puzzle">パズル</a></nav><div class="save"><span id="toast" role="status"></span><button class="b" id="replay">はじめから見る</button><button class="b q" id="stl" hidden>STLで保存</button></div></div>
+
+  <div class="ctl" id="c-globe">
+    <div><h2>中身まで作ってあります</h2><p>ドラッグで回転、ホイールか2本指で拡大。部品をタップすると名前が出ます。</p></div>
+    <div class="sl">
+      <div><label for="ex">分解 <output id="ex-v"></output></label><input type="range" id="ex" min="0" max="100" value="0"></div>
+      <div><label for="hour">時刻 <output id="hour-v"></output></label><input type="range" id="hour" min="0" max="23.75" step=".25" value="16"></div>
+      <div><label for="speed">列車の速さ <output id="speed-v"></output></label><input type="range" id="speed" min="0" max="200" step="5" value="50"></div>
+      <div><button class="b" id="shake">ゆする</button></div>
+    </div>
+  </div>
+
+  <div class="ctl" id="c-motor" hidden>
+    <div><h2>基板がそのままモーター</h2><div class="num row"><div><b id="rpm">0</b><small>いまの回転/分</small></div><div><b id="want">0</b><small>電気の回転/分</small></div><div><b id="sync">同期</b><small>追いつき</small></div></div><p id="syncnote"></p></div>
+    <div><div class="sl">
+      <div><label for="mspeed">電気の速さ <output id="mspeed-v"></output></label><input type="range" id="mspeed" min="0" max="110" value="36"></div>
+      <div><label for="mload">負荷 <output id="mload-v"></output></label><input type="range" id="mload" min="0" max="26" value="4"></div>
+      <div><label for="mex">分解 <output id="mex-v"></output></label><input type="range" id="mex" min="0" max="100" value="0"></div>
+    <canvas id="wave" role="img" aria-label="3つの相に流れる電流の波形"></canvas></div></div>
+  </div>
+
+  <div class="ctl" id="c-bridge" hidden>
+    <div><h2>橋の形を、その場で計算</h2><div class="num row"><div><b><span id="mass">36</span>%</b><small>残した材料</small></div><div><b><span id="sag">—</span>倍</b><small>たわみの比</small></div><div><b id="iter">0</b><small>計算の回数</small></div></div><p><span id="calc" role="status"></span>。色が濃いほど強い力がかかっています。たわみの比は、削る前を1倍とした値です。見た目のたわみは強調しています。</p></div>
+    <div><div class="sl" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+      <div><label for="vf">残す材料 <output id="vf-v"></output></label><input type="range" id="vf" min="18" max="60" value="36"></div>
+      <div><label for="pos">列車の位置 <output id="pos-v"></output></label><input type="range" id="pos" min="0" max="100" value="55"></div>
+    </div>
+    <div class="row"><fieldset class="seg kind" aria-label="重さを強く見こむ場所"><label><input type="radio" name="kind" value="all" checked>全体に均等</label><label><input type="radio" name="kind" value="mid">中央に集中</label><label><input type="radio" name="kind" value="side">左に集中</label></fieldset><label class="ck"><input type="checkbox" id="heat" checked>力の色</label></div>
+    <div class="row"><button class="b" id="again">もう一度計算する</button><button class="b q" id="putin">この橋をドームに入れる</button></div></div>
+  </div>
+
+  <div class="ctl" id="c-puzzle" hidden>
+    <div><h2>設計図のパズル</h2><p>ピースをつまんで動かします。<span id="ptext"></span></p></div>
+    <div><div class="num"><div><b><span id="pn">0</span>/24</b><small>はまったピース</small></div></div><div class="row"><button class="b" id="help1">1枚手伝ってもらう</button><button class="b q" id="mix">ぜんぶばらす</button></div></div>
+  </div>
+
+</div></section>
+<script src="models.js"></script>
+<script src="gl.js"></script>
+<script src="fem.js"></script>
+<script src="sound.js"></script>
+<script src="story.js"></script>
+<script src="app.js"></script>
+</body></html>
